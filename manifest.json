@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Speed Controller",
+  "version": "1.0.0",
+  "description": "Control YouTube playback speed from a popup and on-player indicator.",
+  "permissions": ["storage", "scripting", "activeTab"],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://youtube.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Playback Speed"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*", "*://youtube.com/*"],
+      "js": ["dist/speed-youtube.js"],
+      "run_at": "document_idle"
+    }
+  ]  
+}
